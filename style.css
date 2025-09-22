@@ -1,0 +1,114 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+/* Fundo com risadas piscando */
+body::before {
+  content: "HAHAHAHAHAHA";
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  font-size: 4rem;
+  color: rgba(0, 255, 0, 0.1);
+  font-weight: bold;
+  animation: laugh 2s infinite alternate;
+}
+
+@keyframes laugh {
+  from { opacity: 0.2; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.2) rotate(-5deg); }
+}
+
+/* Container do Coringa */
+.joker {
+  position: relative;
+  width: 200px;
+  height: 300px;
+}
+
+/* Cabeça */
+.head {
+  width: 160px;
+  height: 160px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid purple;
+}
+
+/* Cabelo verde */
+.hair {
+  width: 180px;
+  height: 100px;
+  background: limegreen;
+  border-radius: 50% 50% 0 0;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: wave 3s infinite ease-in-out;
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  50% { transform: translateX(-50%) rotate(5deg); }
+}
+
+/* Olhos */
+.eye {
+  width: 20px;
+  height: 20px;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+  top: 60px;
+  animation: blink 4s infinite;
+}
+
+.eye.left { left: 45px; }
+.eye.right { right: 45px; }
+
+@keyframes blink {
+  0%, 90%, 100% { height: 20px; }
+  95% { height: 3px; }
+}
+
+/* Boca vermelha */
+.mouth {
+  width: 100px;
+  height: 40px;
+  border-bottom: 8px solid red;
+  border-radius: 0 0 50% 50%;
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: smile 2s infinite alternate;
+}
+
+@keyframes smile {
+  from { transform: translateX(-50%) scaleX(1); }
+  to { transform: translateX(-50%) scaleX(1.3); }
+}
+
+/* Corpo roxo */
+.body {
+  width: 120px;
+  height: 150px;
+  background: purple;
+  border-radius: 20px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
